@@ -1,0 +1,54 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="fill_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:gravity="center"
+    android:orientation="vertical"
+    tools:context=".MainActivity" >
+
+    <TextView
+        android:id="@+id/tvShowScores"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:text="Show Scores"
+        android:textColor="@color/white"
+        android:textSize="20pt" />
+
+    <LinearLayout
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:orientation="horizontal" >
+
+        <Button
+            android:id="@+id/btimed"
+            android:layout_width="0dip"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:layout_weight="1"
+            android:background="@drawable/style_bt_start"
+            android:onClick="showScores"
+            android:text="Timed"
+            android:textColor="@color/cyan"
+            android:textSize="16pt"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/bmoves"
+            android:layout_width="0dip"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:layout_weight="1"
+            android:background="@drawable/style_bt_moves"
+            android:onClick="showScores"
+            android:text="Moves"
+            android:textColor="@color/cyan"
+            android:textSize="16pt"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</LinearLayout>

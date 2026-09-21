@@ -1,0 +1,15 @@
+<resources>
+
+    <!-- Default screen margins, per the Android Design guidelines. -->
+    <dimen name="activity_horizontal_margin">16dp</dimen>
+    <dimen name="activity_vertical_margin">16dp</dimen>
+    <dimen name="bmode_size">12sp</dimen>
+    <dimen name="bstart">50dp</dimen>
+    <dimen name="irank">7pt</dimen>
+    <dimen name="iscore">9pt</dimen>
+    <dimen name="bmode_header">6pt</dimen>
+    <dimen name="margin">5dp</dimen>
+    
+    <dimen name="tvscore">10pt</dimen>
+
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Google Play game services IDs.
+Save this file as res/values/games-ids.xml in your project.
+-->
+<resources>
+  <string name="app_id">528308145576</string>
+  <string name="achievement_10">CgkIqJv6jLAPEAIQAQ</string>
+  <string name="achievement_20">CgkIqJv6jLAPEAIQAg</string>
+  <string name="achievement_30">CgkIqJv6jLAPEAIQAw</string>
+  <string name="achievement_40">CgkIqJv6jLAPEAIQBA</string>
+  <string name="achievement_50">CgkIqJv6jLAPEAIQBg</string>
+  <string name="achievement_60">CgkIqJv6jLAPEAIQBQ</string>
+  <string name="achievement_70">CgkIqJv6jLAPEAIQCA</string>
+  <string name="achievement_80">CgkIqJv6jLAPEAIQCQ</string>
+  <string name="achievement_90">CgkIqJv6jLAPEAIQCg</string>
+  <string name="achievement_100">CgkIqJv6jLAPEAIQCw</string>
+  <string name="leaderboard_time_mode_high_scores">CgkIqJv6jLAPEAIQBw</string>
+</resources>

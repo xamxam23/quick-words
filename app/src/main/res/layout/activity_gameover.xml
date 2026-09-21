@@ -1,0 +1,35 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/llGameOver" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="24dp" android:background="@color/qw_background">
+    <TextView android:id="@+id/tvGameOver" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="16dp" android:text="@string/round_complete" android:textSize="30sp"
+        android:fontFamily="sans-serif-medium" android:textColor="@color/qw_text" />
+    <TextView android:id="@+id/tvYouScored" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:textSize="20sp" android:textColor="@color/qw_accent" />
+    <TextView android:id="@+id/tvScore_peer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" />
+    <TextView android:id="@+id/tvVsOver" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" />
+    <LinearLayout android:id="@+id/llscores" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:layout_marginTop="24dp" android:layout_marginBottom="20dp" android:orientation="horizontal" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <Button android:id="@+id/btimed" style="@style/QuickWordsButton" android:layout_width="0dp"
+            android:layout_height="56dp" android:layout_weight="1" android:layout_marginEnd="6dp"
+            android:text="@string/play_again" android:onClick="startGame" android:backgroundTint="@color/qw_accent" android:textColor="@color/qw_background" />
+        <Button android:id="@+id/bmoves" style="@style/QuickWordsButton" android:layout_width="0dp"
+            android:layout_height="56dp" android:layout_weight="1" android:layout_marginStart="6dp"
+            android:text="@string/menu_label" android:onClick="exit" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="12dp">
+        <Button android:id="@+id/bleader" style="@style/QuickWordsButton" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="6dp"
+            android:textSize="13sp" android:text="@string/leaderboard_label" android:onClick="leader" />
+        <Button android:id="@+id/bachieve" style="@style/QuickWordsButton" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp"
+            android:textSize="13sp" android:text="@string/achievements_label" android:onClick="achieve" />
+    </LinearLayout>
+    <Button android:id="@+id/sign_in_button" style="@style/QuickWordsButton"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+        android:text="@string/play_games_sign_in" />
+    <TextView android:id="@+id/gamesStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" android:text="@string/games_optional" android:textSize="12sp"
+        android:gravity="center" android:textColor="@color/qw_muted" android:accessibilityLiveRegion="polite" />
+</LinearLayout>

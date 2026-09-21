@@ -1,0 +1,48 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android" >
+
+    <item
+        android:id="@+id/action_setting"
+        android:orderInCategory="200"
+        android:showAsAction="never"
+        android:title="@string/settings"
+        android:visible="false"/>
+    
+    <item
+        android:id="@+id/action_modes"
+        android:orderInCategory="205"
+        android:showAsAction="always"
+        android:title="modes"
+        android:visible="false"/>
+    
+    <item
+        android:id="@+id/action_apps"
+        android:orderInCategory="210"
+        android:showAsAction="never"
+        android:title="@string/apps"
+        android:visible="false"/>
+    <item
+        android:id="@+id/action_review"
+        android:orderInCategory="220"
+        android:showAsAction="always"
+        android:title="@string/review"
+        android:visible="false"/>
+    <item
+        android:id="@+id/action_share"
+        android:orderInCategory="240"
+        android:showAsAction="always"
+        android:title="@string/share"
+        android:visible="false"/>    
+    
+    <item
+        android:id="@+id/action_about"
+        android:orderInCategory="350"
+        android:showAsAction="never"
+        android:visible="false"
+        android:title="@string/app_about"/>
+     <item
+        android:id="@+id/action_exit"
+        android:orderInCategory="375"
+        android:showAsAction="always"
+        android:title="X"/>
+
+</menu>

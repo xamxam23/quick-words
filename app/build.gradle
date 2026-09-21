@@ -1,0 +1,88 @@
+plugins { id 'com.android.application' }
+
+// Keep signing secrets outside the project. Environment variables also support CI.
+def releaseKeystore = rootProject.file('../key_m6world')
+def signingDetailsFile = rootProject.file('../key_m6world.txt')
+def signingDetails = [:]
+if (signingDetailsFile.isFile()) {
+    signingDetailsFile.eachLine('UTF-8') { line ->
+        int separator = line.indexOf(':')
+        if (separator > 0) {
+            signingDetails[line.substring(0, separator).trim()] = line.substring(separator + 1).trim()
+        }
+    }
+}
+def releaseStorePassword = providers.environmentVariable('QUICKWORDS_STORE_PASSWORD')
+        .getOrElse(signingDetails['Key store pass'] ?: '')
+def releaseKeyPassword = providers.environmentVariable('QUICKWORDS_KEY_PASSWORD')
+        .getOrElse(signingDetails['Key pass'] ?: '')
+def releaseKeyAlias = providers.environmentVariable('QUICKWORDS_KEY_ALIAS')
+        .getOrElse(signingDetails['Key alias'] ?: 'm6world')
+def releaseSigningAvailable = releaseKeystore.isFile() && releaseStorePassword && releaseKeyPassword
+
+def productionAppId = providers.gradleProperty('ADMOB_APP_ID').getOrElse('')
+if (productionAppId && !(productionAppId ==~ /ca-app-pub-\d{16}~\d{10}/)) {
+    throw new GradleException('ADMOB_APP_ID must be an AdMob application ID containing ~')
+}
+
+android {
+    namespace 'm6world.quick.words'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'm6world.quick.words'
+        minSdk 24
+        targetSdk 36
+        versionCode 12
+        versionName '2.2'
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        if (releaseSigningAvailable) {
+            release {
+                storeFile releaseKeystore
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-debug'
+            manifestPlaceholders = [admobAppId: 'ca-app-pub-3940256099942544~3347511713']
+            buildConfigField 'String', 'BANNER_AD_UNIT_ID', '"ca-app-pub-3940256099942544/9214589741"'
+            buildConfigField 'String', 'INTERSTITIAL_AD_UNIT_ID', '"ca-app-pub-3940256099942544/1033173712"'
+        }
+        release {
+            if (releaseSigningAvailable) signingConfig signingConfigs.release
+            manifestPlaceholders = [admobAppId: productionAppId ?: 'ca-app-pub-3940256099942544~3347511713']
+            buildConfigField 'String', 'BANNER_AD_UNIT_ID', productionAppId ? '"ca-app-pub-4742420943962396/3570024335"' : '"ca-app-pub-3940256099942544/9214589741"'
+            buildConfigField 'String', 'INTERSTITIAL_AD_UNIT_ID', productionAppId ? '"ca-app-pub-4742420943962396/1041024338"' : '"ca-app-pub-3940256099942544/1033173712"'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation project(':andengine')
+    implementation project(':andengine-box2d')
+    implementation 'com.google.android.gms:play-services-ads:25.5.0'
+    implementation 'com.google.android.gms:play-services-games-v2:22.1.0'
+}
+
+tasks.register('exportReleaseApk', Copy) {
+    dependsOn 'assembleRelease'
+    def signedApk = layout.buildDirectory.file('outputs/apk/release/app-release.apk')
+    from(signedApk)
+    into rootProject.layout.projectDirectory.dir('release')
+    rename { "QuickWords-${android.defaultConfig.versionName}-${android.defaultConfig.versionCode}.apk" }
+    doFirst {
+        if (!releaseSigningAvailable || !signedApk.get().asFile.isFile()) {
+            throw new GradleException('A signed release APK is required. Configure ../key_m6world and its signing credentials.')
+        }
+    }
+}

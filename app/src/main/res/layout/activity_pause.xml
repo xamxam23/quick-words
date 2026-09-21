@@ -1,0 +1,17 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:gravity="center" android:orientation="vertical" android:padding="24dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/paused_title" android:textSize="26sp" android:textColor="@color/qw_text"
+        android:fontFamily="sans-serif-medium" android:layout_marginBottom="8dp" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/paused_hint" android:textSize="14sp" android:textColor="@color/qw_muted"
+        android:layout_marginBottom="24dp" />
+    <Button android:id="@+id/bresume" style="@style/QuickWordsButton" android:layout_width="match_parent"
+        android:layout_height="56dp" android:text="@string/resume_game" android:onClick="resume"
+        android:backgroundTint="@color/qw_accent" android:textColor="@color/qw_background" />
+    <Button android:id="@+id/bexit" style="@style/QuickWordsButton" android:layout_width="match_parent"
+        android:layout_height="52dp" android:layout_marginTop="12dp" android:text="@string/leave_game" android:onClick="exit" />
+    <Button android:id="@+id/brestart" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:visibility="gone" android:onClick="restart" />
+</LinearLayout>

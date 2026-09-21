@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="duration">500</string>
+    <!-- app info -->
+    <string name="app_name">Quick Words</string>
+    <string name="img">Image</string>
+    <string name="app_about">About</string>
+    <string name="score">score</string>
+    <!-- app menu -->
+    <string name="settings">Settings</string>
+    <string name="share">Share</string>
+    <string name="review">Rate</string>
+    <string name="apps">Apps</string>
+    <string name="exit">Exit</string>
+    <!-- in apps text -->
+    <string name="halloffame">Hall of fame</string>
+    <string name="pressthegreen">Press the green button to start.</string>
+    <string name="connectmultiple">Connect multiple identical items.</string>
+    <string name="youhavesixtyseconds">You have about sixty seconds.</string>
+    <string name="havefun">Have fun!</string>
+    <string name="seconds">seconds</string>
+    <!-- copyright -->
+    <string name="copyright">\u00A9 2013 www.m6world.com</string>
+
+    <string name="play_games_sign_in">Sign in to Play Games</string>
+    <string name="words_solved">WORDS SOLVED</string>
+    <string name="pause_game">Pause</string>
+    <string name="time_remaining">TIME LEFT · solve words to earn more</string>
+    <string name="word_instruction">Make a word with these letters</string>
+    <string name="word_length_prompt">Make a %1$d-letter word</string>
+    <string name="undo_hint">Tap letters in order · tap the last one to undo</string>
+    <string name="word_success">%1$s  ·  +1 word!</string>
+    <string name="word_retry">Try another order · tap the last letter to undo</string>
+    <string name="home_eyebrow">A LITTLE WORDPLAY</string>
+    <string name="home_description">A handful of letters. One good word.
+Keep finding words to beat the clock.</string>
+    <string name="play_now">Let’s play</string>
+    <string name="your_scores">Your scores</string>
+    <string name="leaderboard_label">Leaderboard</string>
+    <string name="achievements_label">Achievements</string>
+    <string name="paused_title">Take a breath</string>
+    <string name="paused_hint">Your game is paused.</string>
+    <string name="resume_game">Keep playing</string>
+    <string name="leave_game">Back to menu</string>
+    <string name="games_connecting">Connecting to Play Games…</string>
+    <string name="games_connected">Connected to Play Games</string>
+    <string name="games_retry">Retry Play Games sign-in</string>
+    <string name="games_unavailable">Play Games is unavailable right now. You can still play and save scores on this device.</string>
+    <string name="games_optional">Sign-in is optional. Your scores are saved on this device.</string>
+    <string name="games_online_hint">Leaderboards and achievements are connected.</string>
+    <string name="round_complete">Nice wordplay.</string>
+    <string name="play_again">Play again</string>
+    <string name="menu_label">Menu</string>
+    <string name="round_score">%1$d words solved</string>
+</resources>
