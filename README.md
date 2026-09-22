@@ -1,5 +1,7 @@
 # Quick Words
 
+See [CHANGELOG.md](CHANGELOG.md) for version history and store release notes.
+
 Open this directory in Android Studio and select the `app` run configuration.
 Use **JDK 17** as the Gradle JDK (Settings > Build Tools > Gradle).
 Install Android SDK Platform 36 through SDK Manager; Android Studio creates
