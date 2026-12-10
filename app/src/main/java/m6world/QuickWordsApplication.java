@@ -6,12 +6,10 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowInsets;
-import com.google.android.gms.games.PlayGamesSdk;
 
 public class QuickWordsApplication extends Application {
     @Override public void onCreate() {
         super.onCreate();
-        PlayGamesSdk.initialize(this);
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
             @Override public void onActivityCreated(Activity activity, Bundle state) {
                 if (!activity.getClass().getName().startsWith("m6world.")) return;

@@ -23,7 +23,6 @@
     <!-- copyright -->
     <string name="copyright">\u00A9 2013 www.m6world.com</string>
 
-    <string name="play_games_sign_in">Sign in to Play Games</string>
     <string name="words_solved">WORDS SOLVED</string>
     <string name="pause_game">Pause</string>
     <string name="time_remaining">TIME LEFT · solve words to earn more</string>
@@ -37,18 +36,10 @@
 Keep finding words to beat the clock.</string>
     <string name="play_now">Let’s play</string>
     <string name="your_scores">Your scores</string>
-    <string name="leaderboard_label">Leaderboard</string>
-    <string name="achievements_label">Achievements</string>
     <string name="paused_title">Take a breath</string>
     <string name="paused_hint">Your game is paused.</string>
     <string name="resume_game">Keep playing</string>
     <string name="leave_game">Back to menu</string>
-    <string name="games_connecting">Connecting to Play Games…</string>
-    <string name="games_connected">Connected to Play Games</string>
-    <string name="games_retry">Retry Play Games sign-in</string>
-    <string name="games_unavailable">Play Games is unavailable right now. You can still play and save scores on this device.</string>
-    <string name="games_optional">Sign-in is optional. Your scores are saved on this device.</string>
-    <string name="games_online_hint">Leaderboards and achievements are connected.</string>
     <string name="round_complete">Nice wordplay.</string>
     <string name="play_again">Play again</string>
     <string name="menu_label">Menu</string>

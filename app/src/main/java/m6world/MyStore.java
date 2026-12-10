@@ -51,12 +51,6 @@ public class MyStore {
 	public void setTheme(int theme) {
 		setInt("THEME", theme);
 	}
-	public boolean getAchieveScore(int score) {
-		return getStore().getBoolean("ACHIEVESCORE" + score, false);
-	}
-	public void setAchieveScore(int score) {
-		getStore().edit().putBoolean("ACHIEVESCORE" + score, true).commit();
-	}
 	public void setAudio() {
 		setInt("AUDIO", getAudio() ? 0 : 1);
 	}
@@ -95,15 +89,6 @@ public class MyStore {
 			v.remove(v.size() - 1);
 		return v;
 	}
-	public int getBestScore(Context ctx){
-		List<Double> v = getScores(ctx);
-		if (!v.isEmpty()){
-			int t = (int)(double)v.get(0);
-			return t;
-		}
-		return 0;
-	}
-
 	public void setLastScore(double value) {
 		setString(getMode() + "LASTSCORE", "" + value);
 	}
@@ -115,12 +100,4 @@ public class MyStore {
 		}
 		return 0;
 	}
-	public boolean getAutoLogin() {
-		return getStore().getBoolean("AUTOLOGIN", false);
-	}
-
-	public void setAutoLogin(boolean is) {
-		getStore().edit().putBoolean("AUTOLOGIN", is).commit();
-	}
 }
-

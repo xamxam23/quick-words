@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.1 (13)
+
+- Removed Google Play Games sign-in, online leaderboards and achievements.
+- High scores are saved on the device and carry over when updating.
+
 ## 2.2 (12) — 2026-09-22
 
 ### Store release notes

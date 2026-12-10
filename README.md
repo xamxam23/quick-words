@@ -10,8 +10,8 @@ Install Android SDK Platform 36 through SDK Manager; Android Studio creates
 - Minimum Android: API 24 (Android 7.0)
 - Compile/target Android: API 36 (Android 16)
 - Android Gradle Plugin 8.13.2; Gradle wrapper 8.14.3
-- Google Mobile Ads 25.5.0; Play Games Services v2 22.1.0
-- Application ID, version, existing ad-unit IDs, game IDs and saved-score keys preserved
+- Google Mobile Ads 25.5.0
+- Existing application ID, ad-unit IDs and saved-score keys
 
 ```sh
 ./gradlew :app:assembleDebug :app:lintDebug
@@ -22,7 +22,7 @@ The debug APK is `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Sign the app
 
-Current release: **2.2**, version code **12**.
+Current release build is **2.2.1**, version code **13**.
 
 Run these commands from the project root. Release signing is already configured
 in `app/build.gradle`; no manual signing step is needed.
@@ -68,7 +68,7 @@ in `app/build.gradle`; no manual signing step is needed.
    ./gradlew :app:exportReleaseApk
    ```
 
-   Current output: `release/QuickWords-2.2-12.apk`. The export task requires
+   Current output: `release/QuickWords-2.2.1-13.apk`. The export task requires
    signing credentials; exported APKs are ignored by Git. You can also pass
    `-PADMOB_APP_ID=...` to this task to enable the configured production ad units.
 
@@ -83,11 +83,10 @@ Without the keystore and passwords, Gradle produces an unsigned release APK.
 Never commit the keystore or passwords. Increment `versionCode` in
 `app/build.gradle` before publishing a new store update.
 
-**Play Games sign-in was verified with this signed release.** It uses the original
-`m6world.quick.words` package and signing certificate. The separate `.debug`
-package uses a debug certificate and needs its own Play Games credential.
+For Google Play, run `./gradlew :app:bundleRelease` with the production AdMob
+application ID configured. The bundle is at `app/build/outputs/bundle/release/app-release.aab`.
 
-## Ads and Play Games
+## Ads and local scores
 
 Debug builds install separately as `m6world.quick.words.debug` and always use
 Google's test app and ad-unit IDs. Release builds also
@@ -102,10 +101,8 @@ IDs (which use `/`). Once supplied, release builds use the original production
 ad-unit IDs. Banner ads use a compact 320 × 50 dp slot at the bottom; interstitial loading uses the current
 asynchronous API, with activity lifecycle checks and banner cleanup.
 
-Play Games uses v2 authentication, leaderboards and achievements. Existing IDs
-remain in `app/src/main/res/values/ids.xml`. Online features require the package
-name and signing certificate to be registered for this game in Play Console;
-a debug certificate may need to be added as a test credential.
+Starting with 2.2.1, Quick Words stores high scores on the device and has no
+Play Games sign-in, online leaderboards or achievements.
 
 ## Layout and engine
 
@@ -146,7 +143,7 @@ API 24 device behavior and production ads have not been verified.
 Signed release installation and Play Games authentication were subsequently verified
 on 2026-09-22 (see below).
 
-## Visual refresh and Play Games follow-up
+## Version 2.2 visual refresh and Play Games verification
 
 The menu, game, pause dialog and results screen now share a dark navy/mint theme,
 system typography and flat, code-drawn letter tiles. The game displays the word
@@ -178,7 +175,7 @@ alone does not establish which configuration/account setting is responsible.
 Logs use the `QuickWordsGames` tag. See Google's troubleshooting guide:
 https://developer.android.com/games/pgs/android/troubleshooting
 
-## Release signing verified — 2026-09-22
+## Version 2.2 release signing verification — 2026-09-22
 
 Configured release signing with `../key_m6world` and the existing credentials
 from `../key_m6world.txt` (no passwords copied into the project).

@@ -1,12 +1,8 @@
 package m6world.scoring;
 
-import com.google.android.gms.games.PlayGames;
-import m6world.PlayGamesActivity;
-
 import m6world.MyAdmob;
 import m6world.MyStore;
 import m6world.quick.words.GameActivity;
-import m6world.quick.words.MainActivity;
 import m6world.quick.words.R;
 import android.app.Activity;
 import android.content.Context;
@@ -26,7 +22,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-public class GameOverActivity extends PlayGamesActivity {
+public class GameOverActivity extends Activity {
 
 	public static Context context;
 	Button btimed, bmoves;
@@ -101,16 +97,11 @@ public class GameOverActivity extends PlayGamesActivity {
 			}
 		} catch (Exception e) {
 		}
-		setPlayGames();
 		admob = new MyAdmob(this, null);
         admob.interstitial(3, false);
 	}
 
     @Override protected void onDestroy() { if (admob != null) admob.destroy(); super.onDestroy(); }
-
-	private void setPlayGames() {
-        findViewById(R.id.sign_in_button).setOnClickListener(view -> beginUserInitiatedSignIn());
-    }
 
 	@Override
 	public boolean onCreateOptionsMenu(Menu menu) {
@@ -241,10 +232,6 @@ public class GameOverActivity extends PlayGamesActivity {
 		}
 	}
 
-	void toast(String str) {
-		Toast.makeText(getBaseContext(), str, Toast.LENGTH_SHORT).show();
-	}
-
 	@Override
 	protected void onPause() {
         if (admob != null) admob.pause();
@@ -267,69 +254,5 @@ public class GameOverActivity extends PlayGamesActivity {
 			
 		}
 		return super.onTouchEvent(event);
-	}
-
-	public void updateAchieve(int score) {
-		int[] r = { R.string.achievement_10, R.string.achievement_20,
-				R.string.achievement_30, R.string.achievement_40,
-				R.string.achievement_50, R.string.achievement_60, };
-		for (int i = 0, step = 10; i < r.length; i++) {
-			if (score >= (i + 1) * step
-					&& (store.getAchieveScore((i + 2) * step) || score < (i + 2)
-							* step)) {
-				PlayGames.getAchievementsClient(this).unlock( getString(r[i]));
-				store.setAchieveScore((i + 1) * step);
-			}
-		}
-		if (score >= 100) {
-			PlayGames.getAchievementsClient(this).unlock(
-					getString(R.string.achievement_100));
-			store.setAchieveScore(100);
-		}
-	}
-
-	public void notLoggedIn() {
-		try {
-			findViewById(R.id.sign_in_button).setVisibility(
-					MainActivity.isPlayGamesReady ? View.VISIBLE : View.GONE);
-			toast("Sign in to Google Play Games to continue");
-		} catch (Exception e) {
-		}
-	}
-
-	public void leader(View v) {
-        showLeaderboard();
-    }
-
-	public void updateScore(long score) {
-		try {
-			if (score >= 0)
-				PlayGames.getLeaderboardsClient(this).submitScore(
-						getString(R.string.leaderboard_time_mode_high_scores),
-						score);
-		} catch (Exception e) {
-		}
-	}
-
-	public void achieve(View v) {
-        showAchievements();
-    }
-
-	@Override
-	public void onSignInFailed() {
-        // The shared activity displays the disconnected state; local play remains available.
-    }
-
-	@Override
-	public void onSignInSucceeded() {
-		try {
-			if (MainActivity.isPlayGamesReady) {
-				
-				
-				updateAchieve((int) lastscore);
-				updateScore((int) lastscore);
-			}
-		} catch (Exception e) {
-		}
 	}
 }

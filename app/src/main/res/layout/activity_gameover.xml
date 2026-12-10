@@ -18,18 +18,4 @@
             android:layout_height="56dp" android:layout_weight="1" android:layout_marginStart="6dp"
             android:text="@string/menu_label" android:onClick="exit" />
     </LinearLayout>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="12dp">
-        <Button android:id="@+id/bleader" style="@style/QuickWordsButton" android:layout_width="0dp"
-            android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="6dp"
-            android:textSize="13sp" android:text="@string/leaderboard_label" android:onClick="leader" />
-        <Button android:id="@+id/bachieve" style="@style/QuickWordsButton" android:layout_width="0dp"
-            android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp"
-            android:textSize="13sp" android:text="@string/achievements_label" android:onClick="achieve" />
-    </LinearLayout>
-    <Button android:id="@+id/sign_in_button" style="@style/QuickWordsButton"
-        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
-        android:text="@string/play_games_sign_in" />
-    <TextView android:id="@+id/gamesStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="10dp" android:text="@string/games_optional" android:textSize="12sp"
-        android:gravity="center" android:textColor="@color/qw_muted" android:accessibilityLiveRegion="polite" />
 </LinearLayout>

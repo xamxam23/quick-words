@@ -23,12 +23,8 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
-import com.google.android.gms.games.PlayGames;
-import m6world.PlayGamesActivity;
-
-public class MainActivity extends PlayGamesActivity {
+public class MainActivity extends Activity {
 	public static boolean isGooglePlayStore = true;
-	public static boolean isPlayGamesReady = true;
 	public static boolean isSmasungGroupPlay = false;
 	public static Context context;
 	MyAdmob admob;
@@ -56,8 +52,6 @@ public class MainActivity extends PlayGamesActivity {
 
 		if (!isSmasungGroupPlay)
 			findViewById(R.id.bchord).setVisibility(View.GONE);
-
-		setPlayGames();
 	}
 
 	@Override
@@ -67,10 +61,6 @@ public class MainActivity extends PlayGamesActivity {
 		Log.d("x-x", "onStart");
 	}
 	
-	private void setPlayGames() {
-        findViewById(R.id.sign_in_button).setOnClickListener(view -> beginUserInitiatedSignIn());
-    }
-
 	private void loadWords() {
 		English.init();
 		new Thread(new Runnable() {
@@ -127,24 +117,6 @@ public class MainActivity extends PlayGamesActivity {
 			}
 		}
 	}
-
-	public void notLoggedIn() {
-		if (isPlayGamesReady)
-			try {
-				findViewById(R.id.sign_in_button).setVisibility(
-						isPlayGamesReady ? View.VISIBLE : View.GONE);
-				toast("Sign in to Google Play Games to continue");
-			} catch (Exception e) {
-			}
-	}
-
-	public void leader(View v) {
-        showLeaderboard();
-    }
-
-	public void achieve(View v) {
-        showAchievements();
-    }
 
 	public void showScores(View v) {
 
@@ -252,10 +224,6 @@ public class MainActivity extends PlayGamesActivity {
 		}
 	}
 
-	void toast(String str) {
-		Toast.makeText(getBaseContext(), str, Toast.LENGTH_SHORT).show();
-	}
-
 	@Override
 	protected void onPause() { 	
 		if (admob != null)
@@ -281,25 +249,4 @@ public class MainActivity extends PlayGamesActivity {
 	public void exit(View v) {
 		finish();
 	}
-
-	@Override
-	public void onSignInFailed() {
-        // The shared activity displays the disconnected state; local play remains available.
-    }
-
-	@Override
-	public void onSignInSucceeded() {
-		try {
-			if (isPlayGamesReady) {
-				
-				
-				if (store.getScores(this).size() >= 0)
-					PlayGames.getLeaderboardsClient(this).submitScore(
-									getString(R.string.leaderboard_time_mode_high_scores),
-									(int) store.getBestScore(this));
-			}
-		} catch (Exception e) {
-		}
-	}
-
 }
