@@ -22,7 +22,7 @@ The debug APK is `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Sign the app
 
-Current release build is **2.2.1**, version code **13**.
+Current release build is **2.3**, version code **14**.
 
 Run these commands from the project root. Release signing is already configured
 in `app/build.gradle`; no manual signing step is needed.
@@ -85,6 +85,13 @@ Never commit the keystore or passwords. Increment `versionCode` in
 
 For Google Play, run `./gradlew :app:bundleRelease` with the production AdMob
 application ID configured. The bundle is at `app/build/outputs/bundle/release/app-release.aab`.
+
+### Tag and push each release
+
+Commit the release changes and verify the signed build from that commit. Create
+an annotated Git tag named `v<versionName>`, such as `v2.3`, on the exact commit
+used for the build. Push the release commit and tag to `origin` and verify that
+the remote tag points to the release commit.
 
 ## Ads and local scores
 
