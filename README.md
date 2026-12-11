@@ -68,7 +68,7 @@ in `app/build.gradle`; no manual signing step is needed.
    ./gradlew :app:exportReleaseApk
    ```
 
-   Current output: `release/QuickWords-2.2.1-13.apk`. The export task requires
+   Current output: `release/QuickWords-2.3-14.apk`. The export task requires
    signing credentials; exported APKs are ignored by Git. You can also pass
    `-PADMOB_APP_ID=...` to this task to enable the configured production ad units.
 
@@ -96,10 +96,9 @@ use test IDs until the real **AdMob application ID** is supplied:
 ./gradlew :app:assembleRelease -PADMOB_APP_ID=ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX
 ```
 
-The application ID uses `~`; it is different from the banner/interstitial unit
-IDs (which use `/`). Once supplied, release builds use the original production
-ad-unit IDs. Banner ads use a compact 320 × 50 dp slot at the bottom; interstitial loading uses the current
-asynchronous API, with activity lifecycle checks and banner cleanup.
+The application ID uses `~`, and the banner ad-unit ID uses `/`.
+Supplying the production application ID also enables the production banner ad
+unit in release builds. Banner ads use a compact 320 × 50 dp slot at the bottom.
 
 Starting with 2.2.1, Quick Words stores high scores on the device and has no
 Play Games sign-in, online leaderboards or achievements.

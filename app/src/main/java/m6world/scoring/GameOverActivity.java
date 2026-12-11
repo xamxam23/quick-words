@@ -1,6 +1,5 @@
 package m6world.scoring;
 
-import m6world.MyAdmob;
 import m6world.MyStore;
 import m6world.quick.words.GameActivity;
 import m6world.quick.words.R;
@@ -29,7 +28,6 @@ public class GameOverActivity extends Activity {
 	ScoreView scoreView;
 	TextView tvYouScored;
 	MyStore store;
-    private MyAdmob admob;
 	LinearLayout llscores;
 	long lastscore;
 	boolean iswifigame;
@@ -97,11 +95,7 @@ public class GameOverActivity extends Activity {
 			}
 		} catch (Exception e) {
 		}
-		admob = new MyAdmob(this, null);
-        admob.interstitial(3, false);
 	}
-
-    @Override protected void onDestroy() { if (admob != null) admob.destroy(); super.onDestroy(); }
 
 	@Override
 	public boolean onCreateOptionsMenu(Menu menu) {
@@ -230,19 +224,6 @@ public class GameOverActivity extends Activity {
 		synchronized (lock_dialogItent) {
 			dialogIntent = null;
 		}
-	}
-
-	@Override
-	protected void onPause() {
-        if (admob != null) admob.pause();
-		super.onPause();
-	}
-
-	@Override
-	protected void onResume() {
-        if (admob != null) admob.resume();
-
-		super.onResume();
 	}
 
 	int aa = 0;

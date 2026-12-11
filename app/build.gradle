@@ -32,8 +32,8 @@ android {
         applicationId 'm6world.quick.words'
         minSdk 24
         targetSdk 36
-        versionCode 13
-        versionName '2.2.1'
+        versionCode 14
+        versionName '2.3'
     }
     buildFeatures { buildConfig true }
     signingConfigs {
@@ -52,13 +52,11 @@ android {
             versionNameSuffix '-debug'
             manifestPlaceholders = [admobAppId: 'ca-app-pub-3940256099942544~3347511713']
             buildConfigField 'String', 'BANNER_AD_UNIT_ID', '"ca-app-pub-3940256099942544/9214589741"'
-            buildConfigField 'String', 'INTERSTITIAL_AD_UNIT_ID', '"ca-app-pub-3940256099942544/1033173712"'
         }
         release {
             if (releaseSigningAvailable) signingConfig signingConfigs.release
             manifestPlaceholders = [admobAppId: productionAppId ?: 'ca-app-pub-3940256099942544~3347511713']
             buildConfigField 'String', 'BANNER_AD_UNIT_ID', productionAppId ? '"ca-app-pub-4742420943962396/3570024335"' : '"ca-app-pub-3940256099942544/9214589741"'
-            buildConfigField 'String', 'INTERSTITIAL_AD_UNIT_ID', productionAppId ? '"ca-app-pub-4742420943962396/1041024338"' : '"ca-app-pub-3940256099942544/1033173712"'
         }
     }
     compileOptions {
